@@ -38,6 +38,7 @@ import {
   ShieldCheck,
   Search,
   X,
+  MessageSquare,
 } from 'lucide-react-native';
 import { useAuthStore } from '../../stores/useAuthStore';
 import { useThemeStore, ThemeColors } from '../../stores/useThemeStore';
@@ -62,6 +63,7 @@ import { TaskDetailModal } from '../../components/TaskDetailModal';
 import { StatusConfirmModal } from '../../components/StatusConfirmModal';
 import { TaskAssignModal } from '../../components/TaskAssignModal';
 import { SpaceMindmapView } from '../../components/SpaceMindmapView';
+import { SpaceDiscussionsTab } from '../../components/SpaceDiscussionsTab';
 import { PersistentTabBar } from '../../components/PersistentTabBar';
 import { recentSpacesService } from '../../services/recentSpaces.service';
 import { getProgressColor } from '../../utils/progress';
@@ -73,8 +75,8 @@ import {
   serializeTaskDescriptionWithChecklist,
 } from '../../utils/taskRules';
 
-// Tab Order: 1. Tổng quan (with Mindmap inside) -> 2. Công việc -> 3. Bảng Kanban -> 4. Thành viên
-type SubTabType = 'overview' | 'tasks' | 'kanban' | 'members';
+// Tab Order: 1. Tổng quan (with Mindmap inside) -> 2. Công việc -> 3. Bảng Kanban -> 4. Thảo luận & Log -> 5. Thành viên
+type SubTabType = 'overview' | 'tasks' | 'kanban' | 'discussions' | 'members';
 
 export interface SpaceMemberDetail {
   id: number;
@@ -1095,6 +1097,25 @@ export default function SpaceDetailScreen() {
             </TouchableOpacity>
 
             <TouchableOpacity
+              style={[styles.subTabItem, activeTab === 'discussions' && styles.subTabActive]}
+              onPress={() => setActiveTab('discussions')}
+              activeOpacity={0.8}
+            >
+              <MessageSquare
+                size={15}
+                color={activeTab === 'discussions' ? colors.primary : colors.subText}
+              />
+              <Text
+                style={[
+                  styles.subTabText,
+                  activeTab === 'discussions' && styles.subTabTextActive,
+                ]}
+              >
+                {tr("Thảo luận & Log")}
+              </Text>
+            </TouchableOpacity>
+
+            <TouchableOpacity
               style={[styles.subTabItem, activeTab === 'members' && styles.subTabActive]}
               onPress={() => setActiveTab('members')}
               activeOpacity={0.8}
@@ -1125,6 +1146,7 @@ export default function SpaceDetailScreen() {
           style={styles.content}
           showsVerticalScrollIndicator={false}
           scrollEnabled={!isKanbanDragging}
+          keyboardShouldPersistTaps="handled"
           refreshControl={
             <RefreshControl
               refreshing={refreshing}
@@ -1949,7 +1971,23 @@ export default function SpaceDetailScreen() {
           )}
 
           {/* ================================================================= */}
-          {/* TAB 4: THÀNH VIÊN & PHÂN QUYỀN (MEMBERS & ROLES) */}
+          {/* TAB 4: THẢO LUẬN & NHẬT KÝ HOẠT ĐỘNG (DISCUSSIONS & ACTIVITY LOGS) */}
+          {/* ================================================================= */}
+          {activeTab === 'discussions' && (
+            <View style={styles.tabSection}>
+              <SpaceDiscussionsTab
+                spaceId={idNum}
+                tasks={tasks}
+                sprints={sprints}
+                members={memberUsers}
+                currentUserId={user?.id}
+                onSelectTask={(t) => setSelectedTask(t)}
+              />
+            </View>
+          )}
+
+          {/* ================================================================= */}
+          {/* TAB 5: THÀNH VIÊN & PHÂN QUYỀN (MEMBERS & ROLES) */}
           {/* ================================================================= */}
           {activeTab === 'members' && (
             <View style={styles.tabSection}>

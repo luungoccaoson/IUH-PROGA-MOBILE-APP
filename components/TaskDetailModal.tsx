@@ -9,6 +9,8 @@ import {
   TextInput,
   StyleSheet,
   ActivityIndicator,
+  KeyboardAvoidingView,
+  Platform,
 } from 'react-native';
 import {
   X,
@@ -49,6 +51,7 @@ import {
   generateAiSubstepsForTask,
   TaskChecklistItem,
 } from '../utils/taskRules';
+import { TaskDiscussionSection } from './TaskDiscussionSection';
 
 interface TaskDetailModalProps {
   visible: boolean;
@@ -388,7 +391,10 @@ export const TaskDetailModal: React.FC<TaskDetailModalProps> = ({
       animationType="slide"
       onRequestClose={onClose}
     >
-      <View style={styles.overlay}>
+      <KeyboardAvoidingView
+        style={styles.overlay}
+        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+      >
         <View
           style={[
             styles.sheet,
@@ -469,6 +475,7 @@ export const TaskDetailModal: React.FC<TaskDetailModalProps> = ({
             style={styles.bodyScroll}
             contentContainerStyle={styles.bodyContent}
             showsVerticalScrollIndicator={false}
+            keyboardShouldPersistTaps="handled"
           >
             {/* Title Section */}
             <View
@@ -1217,6 +1224,17 @@ export const TaskDetailModal: React.FC<TaskDetailModalProps> = ({
               />
             </View>
 
+            {/* 6. DISCUSSION & ACTIVITY LOGS SECTION */}
+            <TaskDiscussionSection
+              taskId={task.id}
+              taskTitle={task.title}
+              currentUserId={currentUserId}
+              members={members}
+              taskStatus={currentStatus}
+              isDone={currentStatus === 'DONE'}
+              visible={visible}
+            />
+
             {/* Delete Task Option (PM or Creator on TODO) */}
             {onDeleteTask && (isPM || (isMyTask && currentStatus === 'TODO')) && (
               <View style={{ marginTop: 4 }}>
@@ -1335,7 +1353,7 @@ export const TaskDetailModal: React.FC<TaskDetailModalProps> = ({
             )}
           </View>
         </View>
-      </View>
+      </KeyboardAvoidingView>
     </Modal>
   );
 };

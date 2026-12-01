@@ -1882,5 +1882,197 @@ export const systemTranslations = {
   "Tất cả thành viên": {
     "en": "All members",
     "zh": "所有成员"
+  },
+  "Thảo luận & Log": {
+    "en": "Discussion & Logs",
+    "zh": "讨论与日志"
+  },
+  "Thảo luận": {
+    "en": "Discussion",
+    "zh": "讨论"
+  },
+  "Nhật ký": {
+    "en": "Activity logs",
+    "zh": "日志"
+  },
+  "Nhật ký thay đổi": {
+    "en": "Change history",
+    "zh": "变更日志"
+  },
+  "Nhật ký hoạt động": {
+    "en": "Activity logs",
+    "zh": "活动日志"
+  },
+  "Chưa có trao đổi nào trên công việc này. Hãy để lại thảo luận đầu tiên bên dưới.": {
+    "en": "No discussions on this task yet. Leave the first comment below.",
+    "zh": "该任务暂无讨论，请在下方留下第一条讨论。"
+  },
+  "Công việc này đã hoàn thành. Mục thảo luận đã được khóa để lưu trữ hồ sơ.": {
+    "en": "This task is completed. Discussions are locked for archival.",
+    "zh": "该任务已完成，讨论区已锁定以供归档。"
+  },
+  "Gợi ý nhanh:": {
+    "en": "Quick replies:",
+    "zh": "快捷提示："
+  },
+  "⚡ Nhắc đẩy nhanh": {
+    "en": "⚡ Speed up",
+    "zh": "⚡ 催促进度"
+  },
+  "📋 Cập nhật tiến độ": {
+    "en": "📋 Status update",
+    "zh": "📋 更新进度"
+  },
+  "🔍 Hỗ trợ vướng mắc": {
+    "en": "🔍 Need help?",
+    "zh": "🔍 需要协助"
+  },
+  "⚡ Nhắc nhở: Vui lòng đẩy nhanh tiến độ công việc này nhé!": {
+    "en": "⚡ Reminder: Please speed up progress on this task!",
+    "zh": "⚡ 提醒：请加快此任务的进度！"
+  },
+  "📋 Xin cập nhật tình hình tiến độ hiện tại của task này.": {
+    "en": "📋 Please share a quick progress update on this task.",
+    "zh": "📋 请更新此任务目前的进展情况。"
+  },
+  "🔍 Bạn có đang gặp vướng mắc kỹ thuật cần hỗ trợ không?": {
+    "en": "🔍 Are you facing any technical blockers that need support?",
+    "zh": "🔍 你目前遇到需要协助的技术难题了吗？"
+  },
+  "Nhập nội dung thảo luận...": {
+    "en": "Write a comment...",
+    "zh": "输入讨论内容…"
+  },
+  "Gửi": {
+    "en": "Send",
+    "zh": "发送"
+  },
+  "Chưa có nhật ký ghi nhận hoạt động nào cho công việc này.": {
+    "en": "No activity logs recorded for this task yet.",
+    "zh": "该任务暂无活动日志记录。"
+  },
+  "Xác nhận xóa thảo luận": {
+    "en": "Delete comment",
+    "zh": "确认删除讨论"
+  },
+  "Bạn có chắc chắn muốn xóa thảo luận này không? Bạn vẫn có thể hoàn tác trong vòng 8 giây sau khi bấm xóa.": {
+    "en": "Are you sure you want to delete this comment? You can still undo within 8 seconds.",
+    "zh": "确定要删除这条讨论吗？删除后 8 秒内仍可撤销。"
+  },
+  "Xóa thảo luận": {
+    "en": "Delete comment",
+    "zh": "删除讨论"
+  },
+  "Đã xóa thảo luận ({0}s)": {
+    "en": "Comment deleted ({0}s)",
+    "zh": "已删除讨论（{0}秒）"
+  },
+  "Hoàn tác": {
+    "en": "Undo",
+    "zh": "撤销"
+  },
+  "Bạn": {
+    "en": "You",
+    "zh": "你"
+  },
+  "Không thể gửi thảo luận. Vui lòng thử lại!": {
+    "en": "Could not send comment. Please try again!",
+    "zh": "无法发送讨论，请重试！"
+  },
+  "Hoạt động": {
+    "en": "Activity",
+    "zh": "活动"
+  },
+  "Tạo công việc": {
+    "en": "Created task",
+    "zh": "创建任务"
+  },
+  "Đổi trạng thái": {
+    "en": "Status changed",
+    "zh": "变更状态"
+  },
+  "Cập nhật công việc": {
+    "en": "Updated task",
+    "zh": "更新任务"
+  },
+  "Chuyển vào thùng rác": {
+    "en": "Moved to trash",
+    "zh": "移入回收站"
+  },
+  "Khôi phục công việc": {
+    "en": "Restored task",
+    "zh": "恢复任务"
+  },
+  "Gửi thảo luận mới": {
+    "en": "Post new discussion",
+    "zh": "发布新讨论"
+  },
+  "Chọn công việc của bạn": {
+    "en": "Select your task",
+    "zh": "选择你的任务"
+  },
+  "Công việc của bạn ({0})": {
+    "en": "Your active tasks ({0})",
+    "zh": "你负责的任务（{0}）"
+  },
+  "Chỉ thảo luận nhanh việc của bạn": {
+    "en": "Quick post for your assigned tasks only",
+    "zh": "仅支持快捷讨论你负责的任务"
+  },
+  "Bạn hiện không có công việc nào đang nhận hoặc các công việc đã hoàn thành.": {
+    "en": "You currently have no active assigned tasks, or all of them are completed.",
+    "zh": "你当前没有进行中的任务，或所有任务均已完成。"
+  },
+  "Để trao đổi về công việc của thành viên khác, vui lòng nhấn vào chi tiết công việc đó từ danh sách hoặc bảng Kanban.": {
+    "en": "To discuss another member's task, open that task's details from the list or Kanban board.",
+    "zh": "如需讨论其他成员的任务，请在列表或看板中打开该任务详情。"
+  },
+  "Ghi chú giải pháp, báo cáo tiến độ hoặc đặt câu hỏi...": {
+    "en": "Share a solution, report progress, or ask a question...",
+    "zh": "记录解决方案、汇报进度或提出问题…"
+  },
+  "Đăng thảo luận": {
+    "en": "Post comment",
+    "zh": "发布讨论"
+  },
+  "Chưa có trao đổi nào trong phạm vi đã chọn.": {
+    "en": "No discussions found in the selected scope.",
+    "zh": "当前筛选范围内暂无讨论。"
+  },
+  "Chưa có nhật ký hoạt động nào được ghi nhận.": {
+    "en": "No activity logs recorded yet.",
+    "zh": "暂无活动日志记录。"
+  },
+  "Lịch sử hoạt động & Kiểm vết công việc": {
+    "en": "Activity History & Audit Trail",
+    "zh": "活动历史与任务审计日志"
+  },
+  "Xem thêm thảo luận cũ (còn {0})": {
+    "en": "Load older comments ({0} more)",
+    "zh": "查看更多历史讨论（剩余 {0} 条）"
+  },
+  "Xem thêm nhật ký cũ (còn {0})": {
+    "en": "Load older logs ({0} more)",
+    "zh": "查看更多历史日志（剩余 {0} 条）"
+  },
+  "Lọc theo công việc": {
+    "en": "Filter by task",
+    "zh": "按任务筛选"
+  },
+  "Tìm kiếm công việc...": {
+    "en": "Search tasks...",
+    "zh": "搜索任务…"
+  },
+  "Tất cả Sprint & Backlog": {
+    "en": "All Sprints & Backlog",
+    "zh": "所有冲刺与待办"
+  },
+  "Công việc này đã hoàn thành. Không thể gửi thêm thảo luận mới!": {
+    "en": "This task is completed. Cannot post new comments!",
+    "zh": "该任务已完成，无法发送新讨论！"
+  },
+  "Thảo luận & Nhật ký": {
+    "en": "Discussion & Logs",
+    "zh": "讨论与日志"
   }
 } as const;

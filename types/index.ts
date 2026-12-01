@@ -109,8 +109,9 @@ export interface Task {
 export interface TaskNote {
   id: number;
   taskId: number;
+  taskTitle?: string;
   authorId: number;
-  authorName: string;
+  authorName?: string;
   noteContent: string;
   createdAt: string;
 }
@@ -118,7 +119,8 @@ export interface TaskNote {
 export interface WorkspaceLog {
   id: number;
   workspaceId: number;
-  taskId?: number;
+  taskId?: number | null;
+  taskTitle?: string;
   userId: number;
   actionType: string;
   oldValue?: string;
