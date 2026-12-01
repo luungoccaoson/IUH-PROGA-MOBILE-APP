@@ -99,6 +99,10 @@ export const translations = {
     "en": "Cannot connect to the server. Use Configure server IP below to update the address.",
     "zh": "无法连接服务器。请点击下方配置服务器 IP 更新地址。"
   },
+  "Không thể kết nối đến máy chủ. Vui lòng kiểm tra kết nối mạng và thử lại.": {
+    "en": "Cannot connect to the server. Please check your network connection and try again.",
+    "zh": "无法连接到服务器，请检查网络连接后重试。"
+  },
   "Đăng nhập thất bại. Vui lòng kiểm tra lại thông tin.": {
     "en": "Sign-in failed. Please check your credentials.",
     "zh": "登录失败，请检查登录信息。"
