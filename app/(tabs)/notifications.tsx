@@ -122,7 +122,7 @@ export default function NotificationsScreen() {
               <TouchableOpacity
                 style={styles.iconBtn}
                 activeOpacity={0.7}
-                onPress={() => router.push('/(tabs)/profile')}
+                onPress={() => router.push('/profile' as any)}
               >
                 <Settings size={22} color={colors.text} />
               </TouchableOpacity>

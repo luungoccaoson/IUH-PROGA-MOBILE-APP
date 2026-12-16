@@ -1,5 +1,6 @@
-import { LanguageSelector } from '../../components/LanguageSelector';
-import { useTranslation } from '../../i18n';
+import { LanguageSelector } from '../components/LanguageSelector';
+import { PasswordStrengthIndicator } from '../components/PasswordStrengthIndicator';
+import { translate, useTranslation } from '../i18n';
 import React, { useState, useEffect } from 'react';
 import {
   View,
@@ -11,6 +12,9 @@ import {
   StatusBar,
   Modal,
   Alert,
+  ActivityIndicator,
+  KeyboardAvoidingView,
+  Platform,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
@@ -29,10 +33,15 @@ import {
   X,
   Sun,
   Moon,
+  Lock,
+  Eye,
+  EyeOff,
 } from 'lucide-react-native';
-import { useAuthStore } from '../../stores/useAuthStore';
-import { useThemeStore } from '../../stores/useThemeStore';
-import { configService } from '../../services/config';
+import { useAuthStore } from '../stores/useAuthStore';
+import { useThemeStore } from '../stores/useThemeStore';
+import { configService } from '../services/config';
+import { authService } from '../services/auth.service';
+import { validateStrongPassword } from '../utils/passwordValidation';
 
 export default function ProfileScreen() {
   const router = useRouter();
@@ -44,9 +53,27 @@ export default function ProfileScreen() {
   const [settingsModalVisible, setSettingsModalVisible] = useState(false);
   const [savedSuccess, setSavedSuccess] = useState(false);
 
+  // Change password modal states
+  const [passwordModalVisible, setPasswordModalVisible] = useState(false);
+  const [currentPassword, setCurrentPassword] = useState('');
+  const [newPassword, setNewPassword] = useState('');
+  const [confirmNewPassword, setConfirmNewPassword] = useState('');
+  const [showCurrentPw, setShowCurrentPw] = useState(false);
+  const [showNewPw, setShowNewPw] = useState(false);
+  const [changingPassword, setChangingPassword] = useState(false);
+  const [passwordError, setPasswordError] = useState('');
+
   useEffect(() => {
     configService.getApiUrl().then((url) => setApiUrl(url));
   }, []);
+
+  const handleGoBack = () => {
+    if (router.canGoBack()) {
+      router.back();
+    } else {
+      router.replace('/(tabs)');
+    }
+  };
 
   const handleSaveApiUrl = async () => {
     if (!apiUrl.trim()) return;
@@ -67,6 +94,67 @@ export default function ProfileScreen() {
     }, 1500);
   };
 
+  const openChangePasswordModal = () => {
+    setCurrentPassword('');
+    setNewPassword('');
+    setConfirmNewPassword('');
+    setShowCurrentPw(false);
+    setShowNewPw(false);
+    setPasswordError('');
+    setPasswordModalVisible(true);
+  };
+
+  const handleChangePassword = async () => {
+    setPasswordError('');
+
+    if (!currentPassword) {
+      setPasswordError('Vui lòng nhập mật khẩu hiện tại.');
+      return;
+    }
+
+    const strongPwError = validateStrongPassword(newPassword, 'Mật khẩu mới');
+    if (strongPwError) {
+      setPasswordError(strongPwError);
+      return;
+    }
+
+    if (newPassword === currentPassword) {
+      setPasswordError('Mật khẩu mới phải khác mật khẩu hiện tại.');
+      return;
+    }
+
+    if (newPassword !== confirmNewPassword) {
+      setPasswordError('Xác nhận mật khẩu mới không khớp.');
+      return;
+    }
+
+    try {
+      setChangingPassword(true);
+      await authService.changePassword(currentPassword, newPassword);
+      setPasswordModalVisible(false);
+      Alert.alert(
+        t('Đổi mật khẩu thành công'),
+        t('Vui lòng đăng nhập lại bằng mật khẩu mới.'),
+        [
+          {
+            text: 'OK',
+            onPress: async () => {
+              await logout();
+              router.replace('/(auth)/login');
+            },
+          },
+        ]
+      );
+    } catch (err: any) {
+      setPasswordError(
+        err.response?.data?.message ||
+          'Không thể đổi mật khẩu. Vui lòng kiểm tra lại mật khẩu hiện tại.'
+      );
+    } finally {
+      setChangingPassword(false);
+    }
+  };
+
   const handleLogout = async () => {
     Alert.alert(t("Xác nhận đăng xuất"), t("Bạn có chắc chắn muốn đăng xuất tài khoản?"), [
       { text: t("Hủy"), style: 'cancel' },
@@ -85,15 +173,15 @@ export default function ProfileScreen() {
     ? user.username.substring(0, 2).toUpperCase()
     : 'TK';
 
-  const displayName = user?.username || 'Trần Đỗ Đăng Khánh';
-  const displayEmail = user?.email || 'dktran004@gmail.com';
+  const displayName = user?.fullName || user?.displayName || user?.username || 'Người dùng PROGA';
+  const displayEmail = user?.email || '';
   const displayDomain = user?.username
-    ? `${user.username.toLowerCase()}0...`
-    : 'luungoccaoson0...';
+    ? `@${user.username.toLowerCase()}`
+    : '@proga';
 
   return (
     <SafeAreaView style={[styles.safeArea, { backgroundColor: colors.bg }]}>
-      <StatusBar barStyle={colors.statusBar} backgroundColor={colors.bg} />
+      <StatusBar barStyle={colors.statusBar} />
       <View style={[styles.container, { backgroundColor: colors.bg }]}>
         {/* Header Bar */}
         <View
@@ -104,7 +192,7 @@ export default function ProfileScreen() {
         >
           <TouchableOpacity
             style={styles.backBtn}
-            onPress={() => router.back()}
+            onPress={handleGoBack}
             activeOpacity={0.7}
           >
             <ArrowLeft size={22} color={colors.text} />
@@ -154,7 +242,7 @@ export default function ProfileScreen() {
               { backgroundColor: colors.cardBg, borderColor: colors.cardBorder },
             ]}
           >
-            {/* Tùy chỉnh Sáng / Tối (Thao tác ngay tại đây) */}
+            {/* Tùy chỉnh Sáng / Tối */}
             <TouchableOpacity
               style={styles.groupItem}
               onPress={toggleTheme}
@@ -207,6 +295,32 @@ export default function ProfileScreen() {
 
             <View style={[styles.groupDivider, { backgroundColor: colors.divider }]} />
 
+            {/* Đổi mật khẩu */}
+            <TouchableOpacity
+              style={styles.groupItem}
+              onPress={openChangePasswordModal}
+              activeOpacity={0.75}
+            >
+              <View
+                style={[
+                  styles.itemIconWrap,
+                  { backgroundColor: isDark ? '#143A2B' : '#E3FCEF' },
+                ]}
+              >
+                <Lock size={18} color={isDark ? '#4BCE97' : '#00875A'} />
+              </View>
+              <View style={{ flex: 1 }}>
+                <Text style={[styles.itemTextActive, { color: colors.text }]}>
+                  {t("Đổi mật khẩu")}
+                </Text>
+                <Text style={{ fontSize: 11, color: colors.subText, marginTop: 2 }}>
+                  {t("Cập nhật mật khẩu mạnh bảo vệ tài khoản")}
+                </Text>
+              </View>
+            </TouchableOpacity>
+
+            <View style={[styles.groupDivider, { backgroundColor: colors.divider }]} />
+
             {/* Cài đặt kết nối máy chủ */}
             <TouchableOpacity
               style={styles.groupItem}
@@ -226,7 +340,7 @@ export default function ProfileScreen() {
 
             <View style={[styles.groupDivider, { backgroundColor: colors.divider }]} />
 
-            {/* Cài đặt thông báo (Chưa có tính năng -> không tương tác) */}
+            {/* Cài đặt thông báo */}
             <View style={styles.groupItemDisabled}>
               <View
                 style={[
@@ -247,7 +361,6 @@ export default function ProfileScreen() {
               { backgroundColor: colors.cardBg, borderColor: colors.cardBorder },
             ]}
           >
-            {/* Mời mọi người vào trang */}
             <View style={styles.groupItemDisabled}>
               <View
                 style={[
@@ -262,7 +375,6 @@ export default function ProfileScreen() {
 
             <View style={[styles.groupDivider, { backgroundColor: colors.divider }]} />
 
-            {/* Gửi ý kiến phản hồi */}
             <View style={styles.groupItemDisabled}>
               <View
                 style={[
@@ -277,7 +389,6 @@ export default function ProfileScreen() {
 
             <View style={[styles.groupDivider, { backgroundColor: colors.divider }]} />
 
-            {/* Đánh giá ứng dụng */}
             <View style={styles.groupItemDisabled}>
               <View
                 style={[
@@ -292,7 +403,6 @@ export default function ProfileScreen() {
 
             <View style={[styles.groupDivider, { backgroundColor: colors.divider }]} />
 
-            {/* Xem thêm ứng dụng Atlassian */}
             <View style={styles.groupItemDisabled}>
               <View
                 style={[
@@ -324,6 +434,184 @@ export default function ProfileScreen() {
 
           <View style={{ height: 40 }} />
         </ScrollView>
+
+        {/* Modal: Đổi mật khẩu */}
+        <Modal
+          visible={passwordModalVisible}
+          transparent
+          animationType="fade"
+          onRequestClose={() => setPasswordModalVisible(false)}
+        >
+          <KeyboardAvoidingView
+            style={styles.modalOverlay}
+            behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+          >
+            <ScrollView
+              contentContainerStyle={styles.modalScrollCenter}
+              keyboardShouldPersistTaps="handled"
+            >
+              <View
+                style={[
+                  styles.modalBox,
+                  { backgroundColor: colors.cardBg, borderColor: colors.cardBorder },
+                ]}
+              >
+                <View style={styles.modalHeader}>
+                  <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+                    <Lock size={20} color={colors.primary} />
+                    <Text style={[styles.modalTitle, { color: colors.text }]}>
+                      {t("Đổi mật khẩu")}
+                    </Text>
+                  </View>
+                  <TouchableOpacity
+                    onPress={() => setPasswordModalVisible(false)}
+                    style={{ padding: 4 }}
+                  >
+                    <X size={20} color={colors.subText} />
+                  </TouchableOpacity>
+                </View>
+
+                <Text style={[styles.modalDesc, { color: colors.subText }]}>
+                  {t("Mật khẩu mới phải đủ mạnh (≥8 ký tự, chữ hoa, chữ thường, số và ký tự đặc biệt).")}
+                </Text>
+
+                {!!passwordError && (
+                  <View style={styles.errorBanner}>
+                    <Text style={styles.errorBannerText}>{translate(passwordError)}</Text>
+                  </View>
+                )}
+
+                <View style={styles.formGroup}>
+                  <Text style={[styles.inputLabel, { color: colors.subText }]}>
+                    {t("MẬT KHẨU HIỆN TẠI")}
+                  </Text>
+                  <View
+                    style={[
+                      styles.inputWrapRow,
+                      { backgroundColor: colors.inputBg, borderColor: colors.inputBorder },
+                    ]}
+                  >
+                    <TextInput
+                      style={[styles.inputFlex, { color: colors.text }]}
+                      placeholder="••••••••"
+                      placeholderTextColor={colors.mutedText}
+                      secureTextEntry={!showCurrentPw}
+                      value={currentPassword}
+                      onChangeText={(text) => {
+                        setCurrentPassword(text);
+                        if (passwordError) setPasswordError('');
+                      }}
+                    />
+                    <TouchableOpacity
+                      onPress={() => setShowCurrentPw((p) => !p)}
+                      style={styles.eyeBtn}
+                    >
+                      {showCurrentPw ? (
+                        <EyeOff size={16} color={colors.subText} />
+                      ) : (
+                        <Eye size={16} color={colors.subText} />
+                      )}
+                    </TouchableOpacity>
+                  </View>
+                </View>
+
+                <View style={styles.formGroup}>
+                  <Text style={[styles.inputLabel, { color: colors.subText }]}>
+                    {t("MẬT KHẨU MỚI")}
+                  </Text>
+                  <View
+                    style={[
+                      styles.inputWrapRow,
+                      { backgroundColor: colors.inputBg, borderColor: colors.inputBorder },
+                    ]}
+                  >
+                    <TextInput
+                      style={[styles.inputFlex, { color: colors.text }]}
+                      placeholder="VD: Proga@2026"
+                      placeholderTextColor={colors.mutedText}
+                      secureTextEntry={!showNewPw}
+                      value={newPassword}
+                      onChangeText={(text) => {
+                        setNewPassword(text);
+                        if (passwordError) setPasswordError('');
+                      }}
+                    />
+                    <TouchableOpacity
+                      onPress={() => setShowNewPw((p) => !p)}
+                      style={styles.eyeBtn}
+                    >
+                      {showNewPw ? (
+                        <EyeOff size={16} color={colors.subText} />
+                      ) : (
+                        <Eye size={16} color={colors.subText} />
+                      )}
+                    </TouchableOpacity>
+                  </View>
+                  <PasswordStrengthIndicator password={newPassword} />
+                </View>
+
+                <View style={styles.formGroup}>
+                  <Text style={[styles.inputLabel, { color: colors.subText }]}>
+                    {t("XÁC NHẬN MẬT KHẨU MỚI")}
+                  </Text>
+                  <View
+                    style={[
+                      styles.inputWrapRow,
+                      { backgroundColor: colors.inputBg, borderColor: colors.inputBorder },
+                    ]}
+                  >
+                    <TextInput
+                      style={[styles.inputFlex, { color: colors.text }]}
+                      placeholder="••••••••"
+                      placeholderTextColor={colors.mutedText}
+                      secureTextEntry={!showNewPw}
+                      value={confirmNewPassword}
+                      onChangeText={(text) => {
+                        setConfirmNewPassword(text);
+                        if (passwordError) setPasswordError('');
+                      }}
+                    />
+                  </View>
+                </View>
+
+                <View style={styles.btnRow}>
+                  <TouchableOpacity
+                    style={[
+                      styles.resetBtn,
+                      {
+                        backgroundColor: isDark ? '#161A1D' : '#F4F5F7',
+                        borderColor: colors.cardBorder,
+                      },
+                    ]}
+                    onPress={() => setPasswordModalVisible(false)}
+                    disabled={changingPassword}
+                  >
+                    <Text style={[styles.resetBtnText, { color: colors.subText }]}>{t("Hủy")}</Text>
+                  </TouchableOpacity>
+
+                  <TouchableOpacity
+                    style={[
+                      styles.saveBtn,
+                      { backgroundColor: colors.primary },
+                      changingPassword && { opacity: 0.7 },
+                    ]}
+                    onPress={handleChangePassword}
+                    disabled={changingPassword}
+                  >
+                    {changingPassword ? (
+                      <ActivityIndicator color="#FFFFFF" size="small" />
+                    ) : (
+                      <>
+                        <Lock size={14} color="#FFFFFF" />
+                        <Text style={styles.saveBtnText}>{t("Cập nhật mật khẩu")}</Text>
+                      </>
+                    )}
+                  </TouchableOpacity>
+                </View>
+              </View>
+            </ScrollView>
+          </KeyboardAvoidingView>
+        </Modal>
 
         {/* Modal: Cài đặt Server IP Gateway */}
         <Modal
@@ -454,7 +742,7 @@ const styles = StyleSheet.create({
     width: 44,
     height: 44,
     borderRadius: 22,
-    backgroundColor: '#5E4DB2', // Jira purple
+    backgroundColor: '#5E4DB2',
     alignItems: 'center',
     justifyContent: 'center',
     marginRight: 14,
@@ -566,6 +854,12 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     padding: 20,
   },
+  modalScrollCenter: {
+    flexGrow: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    width: '100%',
+  },
   modalBox: {
     borderRadius: 20,
     padding: 20,
@@ -588,6 +882,20 @@ const styles = StyleSheet.create({
     lineHeight: 18,
     marginBottom: 14,
   },
+  errorBanner: {
+    backgroundColor: '#FDEDEC',
+    borderColor: '#FADBD8',
+    borderWidth: 1,
+    borderRadius: 10,
+    padding: 10,
+    marginBottom: 12,
+  },
+  errorBannerText: {
+    color: '#D93025',
+    fontSize: 12,
+    fontWeight: '700',
+    textAlign: 'center',
+  },
   successBanner: {
     backgroundColor: '#0D3823',
     borderRadius: 8,
@@ -603,7 +911,7 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
   formGroup: {
-    marginBottom: 16,
+    marginBottom: 14,
   },
   inputLabel: {
     fontSize: 11,
@@ -618,8 +926,23 @@ const styles = StyleSheet.create({
     height: 44,
     justifyContent: 'center',
   },
+  inputWrapRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    borderRadius: 12,
+    borderWidth: 1,
+    paddingHorizontal: 12,
+    height: 44,
+  },
   input: {
     fontSize: 13,
+  },
+  inputFlex: {
+    flex: 1,
+    fontSize: 13,
+  },
+  eyeBtn: {
+    padding: 4,
   },
   helperText: {
     fontSize: 11,

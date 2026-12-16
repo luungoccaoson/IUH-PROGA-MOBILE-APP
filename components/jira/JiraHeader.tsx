@@ -20,7 +20,7 @@ export function JiraHeader({ title, renderCenter, rightActions }: JiraHeaderProp
     : 'TK';
 
   const handleOpenProfile = () => {
-    router.push('/(tabs)/profile');
+    router.push('/profile' as any);
   };
 
   return (

@@ -1,5 +1,5 @@
 import { LanguageSelector } from '../../components/LanguageSelector';
-import { useTranslation } from '../../i18n';
+import { translate, useTranslation } from '../../i18n';
 import React, { useState } from 'react';
 import {
   View,
@@ -29,7 +29,7 @@ export default function LoginScreen() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
-  const [errorMsg, setErrorMsg] = useState<import('../../i18n').TranslationKey | ''>('');
+  const [errorMsg, setErrorMsg] = useState<string>('');
   const [isNetworkError, setIsNetworkError] = useState(false);
   const [configModalVisible, setConfigModalVisible] = useState(false);
 
@@ -45,8 +45,25 @@ export default function LoginScreen() {
       setErrorMsg('');
       setIsNetworkError(false);
       const data = await authService.login(email.trim(), password.trim());
-      await setAuth(data.user, data.accessToken, data.refreshToken);
-      router.replace('/(tabs)');
+      if (data.otpRequired && data.challengeId) {
+        router.push({
+          pathname: '/(auth)/verify-otp' as any,
+          params: {
+            challengeId: data.challengeId,
+            mode: 'login',
+            otpEmail: data.otpEmail || email.trim(),
+            account: email.trim(),
+            expiresIn: String(data.expiresInSeconds ?? 300),
+            cooldown: String(data.resendCooldownSeconds ?? 45),
+          },
+        });
+        return;
+      }
+
+      if (data.user && data.accessToken) {
+        await setAuth(data.user, data.accessToken, data.refreshToken);
+        router.replace('/(tabs)');
+      }
     } catch (err: any) {
       console.error(err);
       if (err.message === 'Network Error' || !err.response) {
@@ -55,7 +72,8 @@ export default function LoginScreen() {
       } else {
         setIsNetworkError(false);
         setErrorMsg(
-          "Đăng nhập thất bại. Vui lòng kiểm tra lại thông tin."
+          err.response?.data?.message ||
+            "Đăng nhập thất bại. Vui lòng kiểm tra lại thông tin."
         );
       }
     } finally {
@@ -122,7 +140,7 @@ export default function LoginScreen() {
 
           {!!errorMsg && (
             <View style={styles.errorBox}>
-              <Text style={styles.errorText}>{errorMsg ? t(errorMsg) : ''}</Text>
+              <Text style={styles.errorText}>{errorMsg ? translate(errorMsg) : ''}</Text>
               {isNetworkError && (
                 <TouchableOpacity
                   style={styles.configErrorBtn}

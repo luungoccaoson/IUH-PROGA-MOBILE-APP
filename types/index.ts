@@ -30,10 +30,19 @@ export interface SpaceMember {
   joinedAt?: string;
 }
 
+export type OtpPurpose = 'LOGIN' | 'REGISTER';
+
 export interface AuthResponse {
-  accessToken: string;
-  refreshToken: string;
-  user: User;
+  accessToken?: string;
+  refreshToken?: string;
+  tokenType?: string;
+  user?: User;
+  otpRequired?: boolean;
+  challengeId?: string;
+  otpPurpose?: OtpPurpose;
+  otpEmail?: string;
+  expiresInSeconds?: number;
+  resendCooldownSeconds?: number;
 }
 
 // Workspace & Space

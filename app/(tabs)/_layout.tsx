@@ -148,13 +148,6 @@ export default function TabLayout() {
 
       {/* Hidden secondary screens (still accessible via navigation) */}
       <Tabs.Screen
-        name="profile"
-        options={{
-          href: null,
-          title: t("Tài Khoản & Cấu Hình"),
-        }}
-      />
-      <Tabs.Screen
         name="ai-chat"
         options={{
           href: null,

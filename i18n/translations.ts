@@ -270,5 +270,105 @@ export const translations = {
   "Khi chạy Expo Go trên điện thoại di động, bạn cần kết nối đến IP máy tính chạy Backend (ví dụ:": {
     "en": "When using Expo Go on mobile, connect to the computer running the backend (for example:",
     "zh": "在手机上使用 Expo Go 时，请连接运行后端的电脑 IP（例如："
+  },
+  "Xác Thực OTP Đăng Nhập": {
+    "en": "Login OTP Verification",
+    "zh": "登录 OTP 验证"
+  },
+  "Xác Thực OTP Đăng Ký": {
+    "en": "Registration OTP Verification",
+    "zh": "注册 OTP 验证"
+  },
+  "Nhập mã OTP 6 chữ số đã được gửi qua Gmail": {
+    "en": "Enter the 6-digit OTP sent to Gmail",
+    "zh": "请输入发送到 Gmail 的 6 位 OTP 验证码"
+  },
+  "MÃ OTP (6 CHỮ SỐ)": {
+    "en": "OTP CODE (6 DIGITS)",
+    "zh": "OTP 验证码（6位数字）"
+  },
+  "XÁC THỰC & ĐĂNG NHẬP": {
+    "en": "VERIFY & SIGN IN",
+    "zh": "验证并登录"
+  },
+  "XÁC THỰC & HOÀN TẤT ĐĂNG KÝ": {
+    "en": "VERIFY & COMPLETE SIGN UP",
+    "zh": "验证并完成注册"
+  },
+  "Gửi lại mã OTP": {
+    "en": "Resend OTP",
+    "zh": "重新发送 OTP"
+  },
+  "Đang gửi lại...": {
+    "en": "Resending...",
+    "zh": "正在重新发送..."
+  },
+  "Quay lại đăng nhập": {
+    "en": "Back to sign in",
+    "zh": "返回登录"
+  },
+  "Quay lại đăng ký": {
+    "en": "Back to sign up",
+    "zh": "返回注册"
+  },
+  "Mã OTP phải gồm đúng 6 chữ số.": {
+    "en": "OTP code must be exactly 6 digits.",
+    "zh": "OTP 验证码必须为 6 位数字。"
+  },
+  "Phiên xác thực OTP đã hết hạn. Vui lòng thử lại.": {
+    "en": "OTP verification session has expired. Please try again.",
+    "zh": "OTP 验证会话已过期，请重试。"
+  },
+  "Mã OTP không chính xác hoặc đã hết hạn.": {
+    "en": "Invalid or expired OTP code.",
+    "zh": "OTP 验证码无效或已过期。"
+  },
+  "Không thể gửi lại mã OTP lúc này.": {
+    "en": "Unable to resend OTP right now.",
+    "zh": "目前无法重新发送 OTP。"
+  },
+  "Hết hạn": {
+    "en": "Expired",
+    "zh": "已过期"
+  },
+  "Gửi lại sau": {
+    "en": "Resend in",
+    "zh": "重新发送于"
+  },
+  "Đổi mật khẩu": {
+    "en": "Change password",
+    "zh": "修改密码"
+  },
+  "Cập nhật mật khẩu mạnh bảo vệ tài khoản": {
+    "en": "Update a strong password to protect your account",
+    "zh": "更新强密码以保护您的账号"
+  },
+  "Mật khẩu mới phải đủ mạnh (≥8 ký tự, chữ hoa, chữ thường, số và ký tự đặc biệt).": {
+    "en": "New password must be strong (≥8 chars, uppercase, lowercase, number & symbol).",
+    "zh": "新密码必须足够强（至少8位，包含大小写字母、数字和特殊字符）。"
+  },
+  "MẬT KHẨU HIỆN TẠI": {
+    "en": "CURRENT PASSWORD",
+    "zh": "当前密码"
+  },
+  "MẬT KHẨU MỚI": {
+    "en": "NEW PASSWORD",
+    "zh": "新密码"
+  },
+  "XÁC NHẬN MẬT KHẨU MỚI": {
+    "en": "CONFIRM NEW PASSWORD",
+    "zh": "确认新密码"
+  },
+  "Cập nhật mật khẩu": {
+    "en": "Update password",
+    "zh": "更新密码"
+  },
+  "Đổi mật khẩu thành công": {
+    "en": "Password changed",
+    "zh": "密码修改成功"
+  },
+  "Vui lòng đăng nhập lại bằng mật khẩu mới.": {
+    "en": "Please sign in again with your new password.",
+    "zh": "请使用新密码重新登录。"
   }
 } as const;
