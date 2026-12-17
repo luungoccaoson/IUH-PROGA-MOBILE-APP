@@ -1,6 +1,7 @@
 {
   "cli": {
-    "version": ">= 15.0.0"
+    "version": ">= 15.0.0",
+    "appVersionSource": "local"
   },
   "build": {
     "development": {
@@ -11,11 +12,19 @@
       "distribution": "internal",
       "android": {
         "buildType": "apk"
+      },
+      "env": {
+        "EXPO_PUBLIC_API_GATEWAY_URL": "https://proga-api.duckdns.org/api/v1",
+        "EXPO_PUBLIC_WS_URL": "wss://proga-api.duckdns.org/ws-proga/websocket"
       }
     },
     "production": {
       "android": {
         "buildType": "app-bundle"
+      },
+      "env": {
+        "EXPO_PUBLIC_API_GATEWAY_URL": "https://proga-api.duckdns.org/api/v1",
+        "EXPO_PUBLIC_WS_URL": "wss://proga-api.duckdns.org/ws-proga/websocket"
       }
     }
   },

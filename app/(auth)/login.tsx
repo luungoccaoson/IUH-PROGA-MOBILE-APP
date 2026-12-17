@@ -1,5 +1,5 @@
 import { LanguageSelector } from '../../components/LanguageSelector';
-import { useTranslation } from '../../i18n';
+import { translate, useTranslation } from '../../i18n';
 import React, { useState } from 'react';
 import {
   View,
@@ -29,7 +29,7 @@ export default function LoginScreen() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
-  const [errorMsg, setErrorMsg] = useState<import('../../i18n').TranslationKey | ''>('');
+  const [errorMsg, setErrorMsg] = useState<string>('');
 
   const handleLogin = async () => {
     if (!email.trim() || !password.trim()) {
@@ -41,15 +41,20 @@ export default function LoginScreen() {
       setLoading(true);
       setErrorMsg('');
       const data = await authService.login(email.trim(), password.trim());
-      await setAuth(data.user, data.accessToken, data.refreshToken);
-      router.replace('/(tabs)');
+      if (data.user && data.accessToken) {
+        await setAuth(data.user, data.accessToken, data.refreshToken);
+        router.replace('/(tabs)');
+      } else {
+        setErrorMsg("Không nhận được phiên đăng nhập từ máy chủ. Vui lòng thử lại.");
+      }
     } catch (err: any) {
       console.error(err);
       if (err.message === 'Network Error' || !err.response) {
         setErrorMsg("Không thể kết nối đến máy chủ. Vui lòng kiểm tra kết nối mạng và thử lại.");
       } else {
         setErrorMsg(
-          "Đăng nhập thất bại. Vui lòng kiểm tra lại thông tin."
+          err.response?.data?.message ||
+            "Đăng nhập thất bại. Vui lòng kiểm tra lại thông tin."
         );
       }
     } finally {
@@ -123,7 +128,7 @@ export default function LoginScreen() {
 
             {!!errorMsg && (
               <View style={styles.errorBox}>
-                <Text style={styles.errorText}>{errorMsg ? t(errorMsg) : ''}</Text>
+                <Text style={styles.errorText}>{errorMsg ? translate(errorMsg) : ''}</Text>
               </View>
             )}
 
@@ -150,7 +155,14 @@ export default function LoginScreen() {
               </View>
 
               <View style={styles.inputGroup}>
-                <Text style={[styles.label, { color: colors.subText }]}>{t("MẬT KHẨU")}</Text>
+                <View style={styles.passwordLabelRow}>
+                  <Text style={[styles.label, { color: colors.subText }]}>{t("MẬT KHẨU")}</Text>
+                  <TouchableOpacity onPress={() => router.push('/(auth)/forgot-password' as any)}>
+                    <Text style={[styles.forgotLinkText, { color: colors.primary }]}>
+                      {t("Quên mật khẩu?")}
+                    </Text>
+                  </TouchableOpacity>
+                </View>
                 <View
                   style={[
                     styles.inputWrapper,
@@ -302,6 +314,15 @@ const styles = StyleSheet.create({
     fontSize: 11,
     fontWeight: '800',
     letterSpacing: 0.5,
+  },
+  passwordLabelRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+  forgotLinkText: {
+    fontSize: 12,
+    fontWeight: '700',
   },
   inputWrapper: {
     flexDirection: 'row',

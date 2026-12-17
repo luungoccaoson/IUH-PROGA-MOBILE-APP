@@ -6,6 +6,7 @@ export const apiClient = axios.create({
   timeout: 15000,
   headers: {
     'Content-Type': 'application/json',
+    'X-Client-Platform': 'MOBILE',
   },
 });
 
@@ -15,6 +16,7 @@ apiClient.interceptors.request.use(
     try {
       const baseURL = await configService.getApiUrl();
       config.baseURL = baseURL;
+      config.headers['X-Client-Platform'] = 'MOBILE';
 
       const token = await AsyncStorage.getItem('@proga_access_token');
       if (token) {
@@ -34,7 +36,19 @@ apiClient.interceptors.response.use(
   async (error) => {
     const originalRequest = error.config;
 
-    if (error.response?.status === 401 && !originalRequest._retry) {
+    const status = error.response?.status;
+    const errMsg: string = error.response?.data?.message || '';
+
+    if (status === 401 && errMsg.includes('SESSION_REPLACED')) {
+      await AsyncStorage.multiRemove([
+        '@proga_access_token',
+        '@proga_refresh_token',
+        '@proga_user',
+      ]);
+      return Promise.reject(error);
+    }
+
+    if (status === 401 && !originalRequest._retry) {
       originalRequest._retry = true;
 
       try {

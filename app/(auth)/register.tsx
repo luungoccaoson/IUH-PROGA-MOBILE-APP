@@ -1,5 +1,5 @@
 import { LanguageSelector } from '../../components/LanguageSelector';
-import { useTranslation } from '../../i18n';
+import { translate, useTranslation } from '../../i18n';
 import React, { useState } from 'react';
 import {
   View,
@@ -19,6 +19,8 @@ import { Sparkles, User, Mail, Lock, UserPlus, Sun, Moon } from 'lucide-react-na
 import { authService } from '../../services/auth.service';
 import { useAuthStore } from '../../stores/useAuthStore';
 import { useThemeStore } from '../../stores/useThemeStore';
+import { PasswordStrengthIndicator } from '../../components/PasswordStrengthIndicator';
+import { validateStrongPassword } from '../../utils/passwordValidation';
 
 export default function RegisterScreen() {
   const router = useRouter();
@@ -30,11 +32,17 @@ export default function RegisterScreen() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
-  const [errorMsg, setErrorMsg] = useState<import('../../i18n').TranslationKey | ''>('');
+  const [errorMsg, setErrorMsg] = useState<string>('');
 
   const handleRegister = async () => {
-    if (!username.trim() || !email.trim() || !password.trim()) {
+    if (!username.trim() || !email.trim() || !password) {
       setErrorMsg("Vui lòng điền đầy đủ các thông tin.");
+      return;
+    }
+
+    const strongPwError = validateStrongPassword(password, "Mật khẩu");
+    if (strongPwError) {
+      setErrorMsg(strongPwError);
       return;
     }
 
@@ -42,20 +50,44 @@ export default function RegisterScreen() {
       setLoading(true);
       setErrorMsg('');
 
-      // 1. Register user
-      await authService.register(username.trim(), email.trim(), password.trim());
+      // 1. Register user (starts OTP verification)
+      const registerData = await authService.register(username.trim(), email.trim(), password.trim());
 
-      // 2. Auto login
+      if (registerData.otpRequired && registerData.challengeId) {
+        router.push({
+          pathname: '/(auth)/verify-otp' as any,
+          params: {
+            challengeId: registerData.challengeId,
+            mode: 'register',
+            otpEmail: registerData.otpEmail || email.trim(),
+            account: email.trim(),
+            expiresIn: String(registerData.expiresInSeconds ?? 300),
+            cooldown: String(registerData.resendCooldownSeconds ?? 45),
+          },
+        });
+        return;
+      }
+
+      if (registerData.user && registerData.accessToken) {
+        await setAuth(registerData.user, registerData.accessToken, registerData.refreshToken);
+        router.replace('/(tabs)');
+        return;
+      }
+
+      // 2. Fallback auto login if OTP is disabled
       const data = await authService.login(email.trim(), password.trim());
-      await setAuth(data.user, data.accessToken, data.refreshToken);
-      router.replace('/(tabs)');
+      if (data.user && data.accessToken) {
+        await setAuth(data.user, data.accessToken, data.refreshToken);
+        router.replace('/(tabs)');
+      }
     } catch (err: any) {
       console.error(err);
       if (err.message === 'Network Error' || !err.response) {
         setErrorMsg("Không thể kết nối đến máy chủ. Vui lòng kiểm tra kết nối mạng và thử lại.");
       } else {
         setErrorMsg(
-          "Đăng ký thất bại. Email hoặc Username có thể đã tồn tại."
+          err.response?.data?.message ||
+            "Đăng ký thất bại. Email hoặc Username có thể đã tồn tại."
         );
       }
     } finally {
@@ -129,7 +161,7 @@ export default function RegisterScreen() {
 
             {!!errorMsg && (
               <View style={styles.errorBox}>
-                <Text style={styles.errorText}>{errorMsg ? t(errorMsg) : ''}</Text>
+                <Text style={styles.errorText}>{errorMsg ? translate(errorMsg) : ''}</Text>
               </View>
             )}
 
@@ -187,13 +219,14 @@ export default function RegisterScreen() {
                   <Lock size={18} color={colors.subText} style={styles.inputIcon} />
                   <TextInput
                     style={[styles.input, { color: colors.text }]}
-                    placeholder="••••••••"
+                    placeholder={t("≥8 ký tự, Hoa, thường, số, ký tự đặc biệt")}
                     placeholderTextColor={colors.mutedText}
                     secureTextEntry
                     value={password}
                     onChangeText={setPassword}
                   />
                 </View>
+                <PasswordStrengthIndicator password={password} />
               </View>
 
               <TouchableOpacity

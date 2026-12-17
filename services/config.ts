@@ -1,24 +1,57 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import Constants from 'expo-constants';
-import { Platform } from 'react-native';
 
 const STORAGE_KEY_API_URL = '@proga_api_gateway_url';
 
+export const DEFAULT_PRODUCTION_API_URL = 'https://proga-api.duckdns.org/api/v1';
+export const DEFAULT_PRODUCTION_WS_URL = 'wss://proga-api.duckdns.org/ws-proga/websocket';
+
+const normalizeUrl = (url?: string | null): string => {
+  if (!url) return '';
+  return url.trim().replace(/\/+$/, '');
+};
+
+export const getConfiguredProductionApiUrl = (): string => {
+  const fromEnv = normalizeUrl(process.env.EXPO_PUBLIC_API_GATEWAY_URL);
+  if (fromEnv && !fromEnv.includes('yourdomain.com') && !fromEnv.includes('<')) {
+    return fromEnv;
+  }
+  const fromExtra = normalizeUrl((Constants.expoConfig?.extra as any)?.apiGatewayUrl);
+  if (fromExtra && !fromExtra.includes('yourdomain.com') && !fromExtra.includes('<')) {
+    return fromExtra;
+  }
+  return DEFAULT_PRODUCTION_API_URL;
+};
+
 export const getDefaultApiUrl = (): string => {
-  // Automatically extract host IP from Expo Go (e.g. "192.168.1.15:8081" -> "192.168.1.15")
-  const hostUri = Constants.expoConfig?.hostUri || (Constants as any).manifest2?.extra?.expoGo?.debuggerHost;
-  if (hostUri) {
-    const ip = hostUri.split(':')[0];
-    if (ip && ip !== 'localhost' && ip !== '127.0.0.1') {
-      return `http://${ip}:8080/api/v1`;
-    }
+  return getConfiguredProductionApiUrl();
+};
+
+export const getWsUrlFromApiUrl = (apiUrl: string): string => {
+  const configuredWs = normalizeUrl(process.env.EXPO_PUBLIC_WS_URL);
+  if (
+    configuredWs &&
+    !configuredWs.includes('yourdomain.com') &&
+    !configuredWs.includes('<')
+  ) {
+    return configuredWs;
   }
 
-  if (Platform.OS === 'android') {
-    // 192.168.1.22 is the current development machine IP on LAN
-    return 'http://192.168.1.22:8080/api/v1';
+  const clean = normalizeUrl(apiUrl);
+  const isHttps = /^https:\/\//i.test(clean);
+  const match = clean.match(/^https?:\/\/([^/]+)/i);
+  const authority = match ? match[1] : '';
+
+  if (!authority) {
+    return DEFAULT_PRODUCTION_WS_URL;
   }
-  return 'http://localhost:8080/api/v1';
+
+  if (isHttps) {
+    return `wss://${authority}/ws-proga/websocket`;
+  }
+
+  const hostOnly = authority.split(':')[0] || 'localhost';
+  return `ws://${hostOnly}:8082/ws-proga/websocket`;
 };
 
 export const configService = {
@@ -26,7 +59,7 @@ export const configService = {
     try {
       const savedUrl = await AsyncStorage.getItem(STORAGE_KEY_API_URL);
       if (savedUrl && savedUrl.trim()) {
-        return savedUrl.trim();
+        return normalizeUrl(savedUrl);
       }
     } catch (e) {
       console.error('Error reading API URL from storage:', e);
@@ -36,7 +69,7 @@ export const configService = {
 
   setApiUrl: async (url: string): Promise<void> => {
     try {
-      const formatted = url.trim().replace(/\/+$/, ''); // Remove trailing slash
+      const formatted = normalizeUrl(url);
       await AsyncStorage.setItem(STORAGE_KEY_API_URL, formatted);
     } catch (e) {
       console.error('Error saving API URL to storage:', e);
@@ -48,4 +81,6 @@ export const configService = {
     await AsyncStorage.setItem(STORAGE_KEY_API_URL, defaultUrl);
     return defaultUrl;
   },
+
+  getWsUrlFromApiUrl,
 };

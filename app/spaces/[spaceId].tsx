@@ -410,9 +410,7 @@ export default function SpaceDetailScreen() {
       .then((apiUrl) => {
         if (!isMounted) return;
         try {
-          const hostMatch = apiUrl.match(/^https?:\/\/([^:/]+)/i);
-          const host = hostMatch ? hostMatch[1] : 'localhost';
-          const wsUrl = `ws://${host}:8082/ws-proga/websocket`;
+          const wsUrl = configService.getWsUrlFromApiUrl(apiUrl);
           const socket = new WebSocket(wsUrl);
           socket.onopen = () => {
             socket.send(
