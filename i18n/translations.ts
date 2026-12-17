@@ -99,6 +99,10 @@ export const translations = {
     "en": "Cannot connect to the server. Use Configure server IP below to update the address.",
     "zh": "无法连接服务器。请点击下方配置服务器 IP 更新地址。"
   },
+  "Không thể kết nối đến máy chủ. Vui lòng kiểm tra kết nối mạng và thử lại.": {
+    "en": "Cannot connect to the server. Please check your network connection and try again.",
+    "zh": "无法连接到服务器，请检查网络连接后重试。"
+  },
   "Đăng nhập thất bại. Vui lòng kiểm tra lại thông tin.": {
     "en": "Sign-in failed. Please check your credentials.",
     "zh": "登录失败，请检查登录信息。"
@@ -126,6 +130,94 @@ export const translations = {
   "Tài khoản": {
     "en": "Account",
     "zh": "账号"
+  },
+  "Hồ sơ": {
+    "en": "Profile",
+    "zh": "个人资料"
+  },
+  "Hồ sơ cá nhân": {
+    "en": "User Profile",
+    "zh": "个人资料"
+  },
+  "Thông tin cơ bản": {
+    "en": "Basic Information",
+    "zh": "基本信息"
+  },
+  "Họ và tên": {
+    "en": "Full name",
+    "zh": "姓名"
+  },
+  "Tên đăng nhập": {
+    "en": "Username",
+    "zh": "用户名"
+  },
+  "Email liên hệ": {
+    "en": "Email address",
+    "zh": "联系邮箱"
+  },
+  "Số điện thoại": {
+    "en": "Phone number",
+    "zh": "电话号码"
+  },
+  "Chức danh / Vị trí": {
+    "en": "Job title",
+    "zh": "职位"
+  },
+  "Vai trò hệ thống": {
+    "en": "System role",
+    "zh": "系统角色"
+  },
+  "Mã người dùng": {
+    "en": "User ID",
+    "zh": "用户编号"
+  },
+  "Ngày tham gia": {
+    "en": "Joined date",
+    "zh": "加入日期"
+  },
+  "Giới thiệu bản thân": {
+    "en": "Bio",
+    "zh": "个人简介"
+  },
+  "Chưa cập nhật": {
+    "en": "Not updated",
+    "zh": "未更新"
+  },
+  "Thành viên dự án": {
+    "en": "Project Member",
+    "zh": "项目成员"
+  },
+  "Quản trị viên (Admin)": {
+    "en": "Administrator (Admin)",
+    "zh": "系统管理员 (Admin)"
+  },
+  "Thành viên (Member)": {
+    "en": "Member",
+    "zh": "普通成员 (Member)"
+  },
+  "Đang hoạt động": {
+    "en": "Active",
+    "zh": "在线"
+  },
+  "Tổng quan hoạt động": {
+    "en": "Activity Overview",
+    "zh": "活动概览"
+  },
+  "Workspaces": {
+    "en": "Workspaces",
+    "zh": "工作区"
+  },
+  "Spaces": {
+    "en": "Spaces",
+    "zh": "空间"
+  },
+  "Công việc": {
+    "en": "Tasks",
+    "zh": "任务"
+  },
+  "Tùy chỉnh & Cài đặt": {
+    "en": "Preferences & Settings",
+    "zh": "偏好与设置"
   },
   "Thêm trang web": {
     "en": "Add site",
@@ -190,6 +282,14 @@ export const translations = {
   "Đăng xuất tài khoản": {
     "en": "Sign out",
     "zh": "退出登录"
+  },
+  "Đang đăng xuất...": {
+    "en": "Signing out...",
+    "zh": "正在退出..."
+  },
+  "Phiên đăng nhập hiện tại sẽ kết thúc và bạn sẽ quay về màn hình đăng nhập.": {
+    "en": "Your current session will end and you will be returned to the sign-in screen.",
+    "zh": "当前会话将结束，您将返回登录页面。"
   },
   "Cài Đặt Backend Gateway": {
     "en": "Backend gateway settings",
@@ -270,5 +370,221 @@ export const translations = {
   "Khi chạy Expo Go trên điện thoại di động, bạn cần kết nối đến IP máy tính chạy Backend (ví dụ:": {
     "en": "When using Expo Go on mobile, connect to the computer running the backend (for example:",
     "zh": "在手机上使用 Expo Go 时，请连接运行后端的电脑 IP（例如："
+  },
+  "Xác Thực OTP Đăng Nhập": {
+    "en": "Login OTP Verification",
+    "zh": "登录 OTP 验证"
+  },
+  "Xác Thực OTP Đăng Ký": {
+    "en": "Registration OTP Verification",
+    "zh": "注册 OTP 验证"
+  },
+  "Nhập mã OTP 6 chữ số đã được gửi qua Gmail": {
+    "en": "Enter the 6-digit OTP sent to Gmail",
+    "zh": "请输入发送到 Gmail 的 6 位 OTP 验证码"
+  },
+  "MÃ OTP (6 CHỮ SỐ)": {
+    "en": "OTP CODE (6 DIGITS)",
+    "zh": "OTP 验证码（6位数字）"
+  },
+  "XÁC THỰC & ĐĂNG NHẬP": {
+    "en": "VERIFY & SIGN IN",
+    "zh": "验证并登录"
+  },
+  "XÁC THỰC & HOÀN TẤT ĐĂNG KÝ": {
+    "en": "VERIFY & COMPLETE SIGN UP",
+    "zh": "验证并完成注册"
+  },
+  "Gửi lại mã OTP": {
+    "en": "Resend OTP",
+    "zh": "重新发送 OTP"
+  },
+  "Đang gửi lại...": {
+    "en": "Resending...",
+    "zh": "正在重新发送..."
+  },
+  "Quay lại đăng nhập": {
+    "en": "Back to sign in",
+    "zh": "返回登录"
+  },
+  "Quay lại đăng ký": {
+    "en": "Back to sign up",
+    "zh": "返回注册"
+  },
+  "Mã OTP phải gồm đúng 6 chữ số.": {
+    "en": "OTP code must be exactly 6 digits.",
+    "zh": "OTP 验证码必须为 6 位数字。"
+  },
+  "Phiên xác thực OTP đã hết hạn. Vui lòng thử lại.": {
+    "en": "OTP verification session has expired. Please try again.",
+    "zh": "OTP 验证会话已过期，请重试。"
+  },
+  "Mã OTP không chính xác hoặc đã hết hạn.": {
+    "en": "Invalid or expired OTP code.",
+    "zh": "OTP 验证码无效或已过期。"
+  },
+  "Không thể gửi lại mã OTP lúc này.": {
+    "en": "Unable to resend OTP right now.",
+    "zh": "目前无法重新发送 OTP。"
+  },
+  "Hết hạn": {
+    "en": "Expired",
+    "zh": "已过期"
+  },
+  "Gửi lại sau": {
+    "en": "Resend in",
+    "zh": "重新发送于"
+  },
+  "Đổi mật khẩu": {
+    "en": "Change password",
+    "zh": "修改密码"
+  },
+  "Cập nhật mật khẩu mạnh bảo vệ tài khoản": {
+    "en": "Update a strong password to protect your account",
+    "zh": "更新强密码以保护您的账号"
+  },
+  "Mật khẩu mới phải đủ mạnh (≥8 ký tự, chữ hoa, chữ thường, số và ký tự đặc biệt).": {
+    "en": "New password must be strong (≥8 chars, uppercase, lowercase, number & symbol).",
+    "zh": "新密码必须足够强（至少8位，包含大小写字母、数字和特殊字符）。"
+  },
+  "MẬT KHẨU HIỆN TẠI": {
+    "en": "CURRENT PASSWORD",
+    "zh": "当前密码"
+  },
+  "MẬT KHẨU MỚI": {
+    "en": "NEW PASSWORD",
+    "zh": "新密码"
+  },
+  "XÁC NHẬN MẬT KHẨU MỚI": {
+    "en": "CONFIRM NEW PASSWORD",
+    "zh": "确认新密码"
+  },
+  "Cập nhật mật khẩu": {
+    "en": "Update password",
+    "zh": "更新密码"
+  },
+  "Đổi mật khẩu thành công": {
+    "en": "Password changed",
+    "zh": "密码修改成功"
+  },
+  "Vui lòng đăng nhập lại bằng mật khẩu mới.": {
+    "en": "Please sign in again with your new password.",
+    "zh": "请使用新密码重新登录。"
+  },
+  "≥8 ký tự, Hoa, thường, số, ký tự đặc biệt": {
+    "en": "≥8 chars, Upper, lower, number, symbol",
+    "zh": "≥8位，含大小写字母、数字和符号"
+  },
+  "Độ mạnh mật khẩu:": {
+    "en": "Password strength:",
+    "zh": "密码强度："
+  },
+  "Yếu": {
+    "en": "Weak",
+    "zh": "弱"
+  },
+  "Trung bình": {
+    "en": "Medium",
+    "zh": "中"
+  },
+  "Khá tốt": {
+    "en": "Good",
+    "zh": "较好"
+  },
+  "Mạnh": {
+    "en": "Strong",
+    "zh": "强"
+  },
+  "Ít nhất 8 ký tự": {
+    "en": "At least 8 characters",
+    "zh": "至少 8 个字符"
+  },
+  "Chữ hoa (A-Z)": {
+    "en": "Uppercase (A-Z)",
+    "zh": "大写字母 (A-Z)"
+  },
+  "Chữ thường (a-z)": {
+    "en": "Lowercase (a-z)",
+    "zh": "小写字母 (a-z)"
+  },
+  "Chữ số (0-9)": {
+    "en": "Number (0-9)",
+    "zh": "数字 (0-9)"
+  },
+  "Ký tự đặc biệt": {
+    "en": "Special character",
+    "zh": "特殊字符"
+  },
+  "Không khoảng trắng": {
+    "en": "No spaces",
+    "zh": "不含空格"
+  },
+  "Vui lòng nhập mật khẩu hiện tại.": {
+    "en": "Please enter your current password.",
+    "zh": "请输入当前密码。"
+  },
+  "Mật khẩu mới phải khác mật khẩu hiện tại.": {
+    "en": "New password must be different from current password.",
+    "zh": "新密码必须与当前密码不同。"
+  },
+  "Xác nhận mật khẩu mới không khớp.": {
+    "en": "Confirm password does not match.",
+    "zh": "两次输入的新密码不一致。"
+  },
+  "Không thể đổi mật khẩu. Vui lòng kiểm tra lại mật khẩu hiện tại.": {
+    "en": "Unable to change password. Please check your current password.",
+    "zh": "无法修改密码，请检查当前密码是否正确。"
+  },
+  "VD: Proga@2026": {
+    "en": "e.g. Proga@2026",
+    "zh": "例如：Proga@2026"
+  },
+  "Quên mật khẩu?": {
+    "en": "Forgot password?",
+    "zh": "忘记密码？"
+  },
+  "Khôi Phục Mật Khẩu": {
+    "en": "Reset Password",
+    "zh": "重置密码"
+  },
+  "Nhập email đã đăng ký để nhận mã OTP 6 chữ số qua Gmail": {
+    "en": "Enter your registered email to receive a 6-digit OTP via Gmail",
+    "zh": "输入已注册的邮箱以通过 Gmail 接收 6 位 OTP 验证码"
+  },
+  "Nhập mã OTP 6 chữ số và đặt mật khẩu mới mạnh hơn": {
+    "en": "Enter the 6-digit OTP and set a strong new password",
+    "zh": "输入 6 位 OTP 验证码并设置强新密码"
+  },
+  "EMAIL ĐÃ ĐĂNG KÝ": {
+    "en": "REGISTERED EMAIL",
+    "zh": "已注册邮箱"
+  },
+  "GỬI MÃ OTP QUA GMAIL": {
+    "en": "SEND OTP VIA GMAIL",
+    "zh": "通过 GMAIL 发送 OTP"
+  },
+  "ĐẶT LẠI MẬT KHẨU": {
+    "en": "RESET PASSWORD",
+    "zh": "重置密码"
+  },
+  "Vui lòng nhập địa chỉ email hợp lệ đã đăng ký.": {
+    "en": "Please enter a valid registered email address.",
+    "zh": "请输入有效的已注册邮箱地址。"
+  },
+  "Không thể gửi mã OTP. Vui lòng kiểm tra lại email đã đăng ký.": {
+    "en": "Unable to send OTP. Please check your registered email.",
+    "zh": "无法发送 OTP，请检查已注册的邮箱。"
+  },
+  "Không thể đặt lại mật khẩu. Vui lòng kiểm tra lại mã OTP.": {
+    "en": "Unable to reset password. Please check your OTP code.",
+    "zh": "无法重置密码，请检查 OTP 验证码。"
+  },
+  "Đặt lại mật khẩu thành công": {
+    "en": "Password reset successful",
+    "zh": "密码重置成功"
+  },
+  "Đổi email khác": {
+    "en": "Use another email",
+    "zh": "更换其他邮箱"
   }
 } as const;

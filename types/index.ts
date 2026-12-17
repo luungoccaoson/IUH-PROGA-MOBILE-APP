@@ -1,8 +1,10 @@
 // Enums
-export type TaskStatus = 'TODO' | 'IN_PROGRESS' | 'REVIEW' | 'DONE';
+export type TaskStatus = 'TODO' | 'IN_PROGRESS' | 'IN_REVIEW' | 'REVIEW' | 'DONE';
 export type TaskPriority = 'LOW' | 'MEDIUM' | 'HIGH' | 'URGENT';
+export type SprintStatus = 'FUTURE' | 'ACTIVE' | 'CLOSED';
 export type AgentType = 'REQUIREMENT' | 'PM' | 'TECHNICAL_ADVISOR';
 export type RoleName = 'ADMIN' | 'PM' | 'MEMBER';
+export type SpaceRoleType = 'PM' | 'ASSISTANT' | 'MEMBER';
 
 // User & Auth
 export interface User {
@@ -30,10 +32,19 @@ export interface SpaceMember {
   joinedAt?: string;
 }
 
+export type OtpPurpose = 'LOGIN' | 'REGISTER';
+
 export interface AuthResponse {
-  accessToken: string;
-  refreshToken: string;
-  user: User;
+  accessToken?: string;
+  refreshToken?: string;
+  tokenType?: string;
+  user?: User;
+  otpRequired?: boolean;
+  challengeId?: string;
+  otpPurpose?: OtpPurpose;
+  otpEmail?: string;
+  expiresInSeconds?: number;
+  resendCooldownSeconds?: number;
 }
 
 // Workspace & Space
@@ -65,6 +76,18 @@ export interface Space {
   name: string;
   startDate?: string;
   endDate?: string;
+  isPrivate?: boolean;
+  createdAt: string;
+}
+
+export interface Sprint {
+  id: number;
+  spaceId: number;
+  name: string;
+  goal?: string;
+  status: SprintStatus;
+  startDate?: string;
+  endDate?: string;
   createdAt: string;
 }
 
@@ -72,22 +95,32 @@ export interface Space {
 export interface Task {
   id: number;
   spaceId: number;
+  sprintId?: number | null;
+  sprintName?: string;
   title: string;
   description?: string;
   status: TaskStatus;
   priority: TaskPriority;
-  ownerId?: number; // Assignee ID
+  ownerId?: number | null; // Assignee ID
   ownerName?: string;
+  assignee?: { id?: number; fullName?: string; email?: string };
+  assignedRole?: string;
+  suggestedMemberName?: string;
+  riskWarning?: string;
+  estimatedDays?: number;
   startDate?: string;
   dueDate?: string;
   createdAt: string;
+  isDeleted?: boolean;
+  deletedAt?: string;
 }
 
 export interface TaskNote {
   id: number;
   taskId: number;
+  taskTitle?: string;
   authorId: number;
-  authorName: string;
+  authorName?: string;
   noteContent: string;
   createdAt: string;
 }
@@ -95,7 +128,8 @@ export interface TaskNote {
 export interface WorkspaceLog {
   id: number;
   workspaceId: number;
-  taskId?: number;
+  taskId?: number | null;
+  taskTitle?: string;
   userId: number;
   actionType: string;
   oldValue?: string;
@@ -121,6 +155,25 @@ export interface DeconstructedTaskItem {
   title: string;
   description?: string;
   priority?: TaskPriority;
+}
+
+export interface NotificationItem {
+  id: number;
+  userId: number;
+  title?: string;
+  message: string;
+  type?: string;
+  isRead: boolean;
+  createdAt: string;
+}
+
+export interface AppVersionInfo {
+  currentVersion?: string;
+  latestVersion: string;
+  releaseNotes?: string;
+  downloadUrl?: string;
+  forceUpdate?: boolean;
+  updateAvailable?: boolean;
 }
 
 // Generic API Response Wrapper
